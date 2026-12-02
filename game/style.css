@@ -1,0 +1,516 @@
+/* BLEND LAB — style v4. Warm lab-paper theme. No external fonts, images or network references. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f6ecd4;
+  color: #2b2620;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 20px 14px;
+  text-align: center;
+}
+
+.screen {
+  padding: 4px 0 0;
+}
+
+/* ---------- Title screen ---------- */
+
+.title {
+  margin: 6px 0 2px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  color: #0f766e;
+}
+
+.tagline {
+  margin: 2px 0 12px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #4a4238;
+}
+
+.howto {
+  max-width: 620px;
+  margin: 0 auto 14px;
+  padding: 10px 16px;
+  background: #fffdf6;
+  border: 1px solid #ddd2b8;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.best-score {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+#best-score {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0d655e;
+}
+
+.btn:active {
+  background: #0a4f4a;
+}
+
+.btn-big {
+  padding: 14px 34px;
+  font-size: 18px;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+#start-btn {
+  padding: 14px 34px;
+  font-size: 18px;
+}
+
+#hint-btn,
+#next-btn,
+#mute-btn,
+#play-again-btn {
+  padding: 10px 18px;
+}
+
+/* ---------- Play screen: header ---------- */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 8px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid #ddd2b8;
+}
+
+#round-label,
+#score-label,
+#streak-label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#mute-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Play screen: blend line ---------- */
+
+.blend-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+
+.source-word {
+  padding: 6px 14px;
+  background: #fffdf6;
+  border: 2px solid #ddd2b8;
+  border-radius: 10px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #2b2620;
+}
+
+.blend-op {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+#source-a,
+#source-b {
+  padding: 6px 14px;
+  background: #fffdf6;
+  border: 2px solid #ddd2b8;
+  border-radius: 10px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.answer-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 6px;
+}
+
+#answer-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 6px;
+}
+
+.clue {
+  margin: 4px 0 8px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 17px;
+  font-style: italic;
+  color: #4a4238;
+}
+
+#clue {
+  margin: 4px 0 8px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 17px;
+  font-style: italic;
+  color: #4a4238;
+}
+
+/* ---------- Tiles and guess rows ---------- */
+
+.tile {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf6;
+  border: 2px solid #d8cdb4;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #2b2620;
+}
+
+.tile.hit {
+  background: #2f9e44;
+  border-color: #2f9e44;
+  color: #ffffff;
+}
+
+.tile.near {
+  background: #e9a319;
+  border-color: #e9a319;
+  color: #ffffff;
+}
+
+.tile.miss {
+  background: #9aa0a6;
+  border-color: #9aa0a6;
+  color: #ffffff;
+}
+
+.tile.current {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px #99d3ed;
+}
+
+.guess-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+#guess-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.guess-row {
+  display: flex;
+  gap: 6px;
+}
+
+.guess-row.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.message {
+  min-height: 22px;
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+#message {
+  min-height: 22px;
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+/* ---------- On-screen keyboard ---------- */
+
+.keyboard {
+  max-width: 560px;
+  margin: 8px auto 0;
+}
+
+#keyboard {
+  max-width: 560px;
+  margin: 8px auto 0;
+}
+
+.key-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.key {
+  flex: 1;
+  max-width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf6;
+  border: 1px solid #d8cdb4;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2b2620;
+  cursor: pointer;
+}
+
+.key:hover {
+  background: #f0e6cf;
+}
+
+.key:active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.key.wide {
+  flex: 1.6;
+  max-width: 84px;
+  font-size: 13px;
+}
+
+/* ---------- Results screen ---------- */
+
+.final-score {
+  margin: 2px 0;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #0f766e;
+}
+
+#final-score {
+  margin: 2px 0;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #0f766e;
+}
+
+.final-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: 4px 0;
+  border: 3px solid #0f766e;
+  border-radius: 50%;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #0f766e;
+  background: #fffdf6;
+}
+
+#final-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: 4px 0;
+  border: 3px solid #0f766e;
+  border-radius: 50%;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #0f766e;
+  background: #fffdf6;
+}
+
+.final-stats {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#final-solved,
+#final-streak {
+  font-weight: 700;
+}
+
+.results-list {
+  max-width: 640px;
+  margin: 4px auto 6px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+#results-list {
+  max-width: 640px;
+  margin: 4px auto 6px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.results-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border-bottom: 1px solid #e5dcc4;
+}
+
+#play-again-btn {
+  margin-top: 6px;
+}
+
+/* ---------- Responsive centring ---------- */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 8px 12px 12px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .source-word,
+  #source-a,
+  #source-b {
+    font-size: 22px;
+    padding: 4px 10px;
+  }
+
+  .tile {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  .key {
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .final-score,
+  #final-score {
+    font-size: 38px;
+  }
+
+  .hud {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Hidden elements must stay hidden ---------- */
+/* Buttons set display above, which would override the browser's built-in
+   hiding of [hidden]. This rule wins over every display rule in this file. */
+
+[hidden] {
+  display: none !important;
+}
